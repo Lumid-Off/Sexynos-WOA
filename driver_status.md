@@ -4,7 +4,7 @@
 
 ---
 
-## Стабильные и работающие драйверы
+## Проверенные драйверы
 
 | Устройство (ACPI ID) | Драйвер / INF | Версия (`DriverVer`) | Класс | Что работает |
 |---|---|---|---|---|
@@ -12,7 +12,7 @@
 | **USB-контроллер** (`ACPI\PNP0D10\0`) | Штатный xHCI Windows + `USB\ROOT_HUB30` | Inbox Windows | `USB` | Работает в режиме USB Host. |
 | **Тачскрин `sec_ts` (Samsung Y761)** (`ACPI\EXYN8896\0`) | `Drivers/Exynos8895Touch` (`Exynos8895Touch.inf`) | `06/21/2006,10.0.22621.1194` | `HIDClass` | Мультитач до 10 одновременных касаний (`HSI2C_23` + `GPA1[0]`), суженные BAR-окна `GPA1` без конфликта с `BTN0`. |
 | **Wi-Fi `BCM4361`** (`ACPI\EXYN8897\0`) | `Drivers/Exynos8895Wifi` (`Exynos8895Wifi.inf`) | `11/29/2026,0.1.0.0` | `Net` | WiFiCx / NetAdapterCx драйвер PCIe `BCM4361`, сканирование 2.4/5 ГГц и подключение по WPA2. |
-| **GPU `Mali-G71 MP20` + Дисплей** (`ACPI\EXYN8898\0`) | `Drivers/Exynos8895MaliWddm` (`Exynos8895MaliWddm.inf`) | `12/04/2026,1.0.0.4` | `Display` | WDDM 2.0/1.3 + Mesa Panfrost UMD (`maliumd_*`); вывод изображения на панель `1440x2960` и безопасное гашение/пробуждение экрана через обнуление `FbVa` (без ломки DSIM). |
+| **GPU `Mali-G71 MP20` + Дисплей** (`ACPI\EXYN8898\0`) | `Drivers/Exynos8895MaliWddm` (`Exynos8895MaliWddm.inf`) | `12/04/2026,1.0.0.4` | `Display` | **Нестабильно.** WDDM и Mesa Panfrost выводят изображение на панель `1440x2960`, аппаратный D3D11 работает. Возможны чёрные экраны и BSOD. Перед тестом выключите эффекты прозрачности. |
 | **Аппаратные кнопки** (`ACPI\EXYN889A\0`) | `Drivers/Exynos8895Buttons` (`Exynos8895Buttons.inf`) | `12/04/2026,1.0.0.1` | `HIDClass` | HID-кнопки `Volume+`, `Volume-`, `Power` (перевод в сон) и `Bixby` (`Left GUI`) через GPIO `GPA0`/`GPA2`. |
 | **Батарея + RGB LED** (`ACPI\EXYN88B0\0`) | `Drivers/Exynos8895Battery` (`Exynos8895Battery.inf`) | `12/04/2026,1.0.0.10` | `Battery` | Fuel gauge `MAX77865`, RGB-переливание индикатора уведомлений (`MAX77865 @ 0x66`) и гашение индикатора при выключении экрана (`GUID_CONSOLE_DISPLAY_STATE`). |
 
