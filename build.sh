@@ -40,11 +40,13 @@ echo "=== assembling the relocation stub ==="
 # start of the image - which is why the load address always ended in 0x54, the
 # offset of that very instruction, and why the copy landed 84 bytes askew.
 RELOCATE_FLAGS=()
+EMBED_WINDOWS_BOOT=1
 for BUILD_ARG in "$@"; do
-  if [[ "$BUILD_ARG" == BOOT_DIAGNOSTICS=1 || "$BUILD_ARG" == -DBOOT_DIAGNOSTICS=1 ]]; then
-    RELOCATE_FLAGS+=(-DEXYNOS_BOOT_DIAGNOSTICS=1)
-    break
-  fi
+  case "${BUILD_ARG#-D}" in
+    BOOT_DIAGNOSTICS=1) RELOCATE_FLAGS=(-DEXYNOS_BOOT_DIAGNOSTICS=1) ;;
+    EMBED_WINDOWS_BOOT=0) EMBED_WINDOWS_BOOT=0 ;;
+    EMBED_WINDOWS_BOOT=1) EMBED_WINDOWS_BOOT=1 ;;
+  esac
 done
 "${GCC_AARCH64_PREFIX}gcc" "${RELOCATE_FLAGS[@]}" -c -o "$PKG_DIR/Exynos8895Pkg/Relocate/Relocate.o" \
     "$PKG_DIR/Exynos8895Pkg/Relocate/Relocate.S"
@@ -65,7 +67,7 @@ print(f"  stub: {len(data)} bytes of code, padded to {size:#x}")
 PY
 
 WINBOOT_IMG="$PKG_DIR/Exynos8895Pkg/WinBoot/WinBootGpt.sparse"
-if [ ! -f "$WINBOOT_IMG" ]; then
+if [ "$EMBED_WINDOWS_BOOT" = 1 ] && [ ! -f "$WINBOOT_IMG" ]; then
   echo "Missing $WINBOOT_IMG. Generate it with Tools/mkwinbootgpt.py." >&2
   exit 1
 fi

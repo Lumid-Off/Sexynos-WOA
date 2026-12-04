@@ -31,6 +31,8 @@ The scripts in `Tools/build_*_driver.py` expect the Windows SDK/WDK 10.0.26100.0
 
 The prepared desktop checkout may already have signed packages and a BOOT image under `out/`. A clean clone requires you to build or supply them. See [driver versions](../driver_status.md).
 
-## Prebuilt BOOT and public releases
+## ESP-only BOOT for releases
 
-The local image is at `out/win11-features/boot-win11.img`. This build embeds `WinBootGpt.sparse`, whose EFI partition contains Microsoft files including `EFI/BOOT/BOOTAA64.EFI` and `bootres.dll`. A public release of this BOOT requires confirmed redistribution rights for those files. The public source can be built locally using your own Windows media. A Microsoft-free UEFI image needs a separate build and on-device validation before release. [Windows 11 OEM license terms](https://www.microsoft.com/content/dam/microsoft/usetm/documents/windows/11/oem-%28pre-installed%29/UseTerms_OEM_Windows_11_English.pdf)
+Run the UEFI build command above with `-D EMBED_WINDOWS_BOOT=0`. Skip the three commands that create the embedded disk. Pack the result with `mkbootimg.py` and use a distinct output filename, such as `boot-win11-dreamlte.img`. The phone needs an existing Windows ESP containing `EFI/Microsoft/Boot/bootmgfw.efi` and its BCD. The image contains the project's UEFI, including the menu and recovery entry.
+
+The default local build embeds Microsoft boot files from the supplied media. Keep that image local unless you have redistribution rights. Validate the ESP-only image on the phone before promoting a draft to a tested release.
