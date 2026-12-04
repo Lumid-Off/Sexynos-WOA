@@ -1,31 +1,21 @@
-# Статус драйверов Exynos 8895 (Galaxy S8 `dreamlte` / SM-G950N) для Windows 11 ARM64
+# Exynos 8895 driver status
 
-Ниже зафиксированы компоненты и драйверы, которые подтверждены как установленные и рабочие (`Status: OK`, `CM_PROB_NONE`) по результатам установки пакетов (`C:\features_install.log`) и проверки на устройстве.
+**English** · [Русский](driver_status.ru.md)
 
----
+Verified features on Galaxy S8 (`dreamlte`) with Windows 11 Pro ARM64 22621.1265. A successful device start and stability under load are separate results.
 
-## Проверенные драйверы
+| Device | ACPI ID | Version | Driver class | Verified behavior |
+| --- | --- | --- | --- | --- |
+| Internal UFS | `EXYN8895` | `0.1.0.0` | SCSIAdapter | Boots and runs Windows on the reference expanded GPT. |
+| USB controller | `PNP0D10` | Windows inbox | USB | xHCI USB Host. |
+| Samsung Y761 touchscreen | `EXYN8896` | `10.0.22621.1194` | HIDClass | Up to 10 touches. |
+| BCM4361 Wi-Fi | `EXYN8897` | `0.1.0.0` | Net | 2.4/5 GHz scanning and WPA2 connections. |
+| Mali-G71 MP20 and display | `EXYN8898` | `1.0.0.4` | Display | **Unstable.** WDDM and Mesa Panfrost output to the 1440 × 2960 panel and render D3D11. Black screens and BSODs remain possible. Turn off Transparency effects. Stable 60 FPS is unverified. |
+| Hardware buttons | `EXYN889A` | `1.0.0.1` | HIDClass | Volume, Power and Bixby. |
+| Battery and RGB LED | `EXYN88B0` | `1.0.0.10` | Battery | MAX77865 fuel gauge, charge state and RGB LED display-off handling. |
 
-| Устройство (ACPI ID) | Драйвер / INF | Версия (`DriverVer`) | Класс | Что работает |
-|---|---|---|---|---|
-| **UFS-накопитель** (`ACPI\EXYN8895\0`) | `Drivers/Exynos8895Ufs` (`Exynos8895Ufs.inf`) | `10/21/2026,0.1.0.0` | `SCSIAdapter` | Загрузка и работа встроенного UFS (`sda27` Windows 11 ARM64). |
-| **USB-контроллер** (`ACPI\PNP0D10\0`) | Штатный xHCI Windows + `USB\ROOT_HUB30` | Inbox Windows | `USB` | Работает в режиме USB Host. |
-| **Тачскрин `sec_ts` (Samsung Y761)** (`ACPI\EXYN8896\0`) | `Drivers/Exynos8895Touch` (`Exynos8895Touch.inf`) | `06/21/2006,10.0.22621.1194` | `HIDClass` | Мультитач до 10 одновременных касаний (`HSI2C_23` + `GPA1[0]`), суженные BAR-окна `GPA1` без конфликта с `BTN0`. |
-| **Wi-Fi `BCM4361`** (`ACPI\EXYN8897\0`) | `Drivers/Exynos8895Wifi` (`Exynos8895Wifi.inf`) | `11/29/2026,0.1.0.0` | `Net` | WiFiCx / NetAdapterCx драйвер PCIe `BCM4361`, сканирование 2.4/5 ГГц и подключение по WPA2. |
-| **GPU `Mali-G71 MP20` + Дисплей** (`ACPI\EXYN8898\0`) | `Drivers/Exynos8895MaliWddm` (`Exynos8895MaliWddm.inf`) | `12/04/2026,1.0.0.4` | `Display` | **Нестабильно.** WDDM и Mesa Panfrost выводят изображение на панель `1440x2960`, аппаратный D3D11 работает. Возможны чёрные экраны и BSOD. Перед тестом выключите эффекты прозрачности. |
-| **Аппаратные кнопки** (`ACPI\EXYN889A\0`) | `Drivers/Exynos8895Buttons` (`Exynos8895Buttons.inf`) | `12/04/2026,1.0.0.1` | `HIDClass` | HID-кнопки `Volume+`, `Volume-`, `Power` (перевод в сон) и `Bixby` (`Left GUI`) через GPIO `GPA0`/`GPA2`. |
-| **Батарея + RGB LED** (`ACPI\EXYN88B0\0`) | `Drivers/Exynos8895Battery` (`Exynos8895Battery.inf`) | `12/04/2026,1.0.0.10` | `Battery` | Fuel gauge `MAX77865`, RGB-переливание индикатора уведомлений (`MAX77865 @ 0x66`) и гашение индикатора при выключении экрана (`GUID_CONSOLE_DISPLAY_STATE`). |
+Windows reports S0 Low Power Idle (Modern Standby). Sleep drain and resume reliability are unverified. Bluetooth and onboard audio are excluded from the install.
 
----
+## Build and signing
 
-## Подсистемы с особым статусом
-
-- **Modern Standby (`S0 Low Power Idle`):** включён через флаг `LOW_POWER_S0_IDLE_CAPABLE` в `FADT` (`Exynos8895Pkg/Drivers/AcpiPlatformDxe/AcpiPlatformDxe.c`), `powercfg /a` сообщает `Standby (S0 Low Power Idle) Network Connected`.
----
-
-## Общие требования для всех драйверов
-
-- **Подпись:** локальные пакеты имеют тестовую подпись. Wi-Fi проверяется с `test-cert.pem`, остальные с `cs-cert.pem`. Для установки нужны доверие к соответствующему публичному сертификату и режим тестовой подписи Windows.
-- **Mali:** подтверждены вывод изображения и аппаратный D3D11. Постоянные 60 FPS и устранение всех сбоев рабочего стола не заявлены.
-- **Modern Standby:** подтверждена доступность режима по `powercfg /a`. Это не замер расхода батареи в режиме сна.
-- **Сборка UEFI (`out/win11-features/boot-win11.img`):** флаги `-D RTC_BOOT_TRACE=1 -D LOADER_EXEC_TRACE=1 -D LOADER_COUNTER_WORKAROUND=1 -D GPU_ENABLE=1 -D GPU_546MHZ=1`, актуальная проверка DSDT через `python3 Tools/build_acpi.py --check-source`.
+Local packages use test signing. The Wi-Fi catalog is verified with `test-cert.pem`, the others with `cs-cert.pem`. Windows needs the package's matching public certificate and the test-signing boot option. For the working layout and the UEFI flags, see [installation](Docs/INSTALL.md) and [build](Docs/BUILD.md).

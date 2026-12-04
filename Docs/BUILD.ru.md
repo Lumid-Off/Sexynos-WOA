@@ -4,7 +4,7 @@
 
 ## Сборка UEFI
 
-Нужны EDK II, AArch64 GCC, ACPICA (`iasl`) и Python 3. Для проверочной сборки использован EDK II `b03a21a63e3bd001f52c527e5a57feddb53a690b`. Укажите путь к подготовленному дереву EDK II через `EDK2_DIR` и установленный префикс компилятора через `GCC_AARCH64_PREFIX` (`aarch64-elf-` на проверенном Mac).
+Нужны EDK II, AArch64 GCC, ACPICA (`iasl`), Python 3 и mtools. Для проверочной сборки использован EDK II `b03a21a63e3bd001f52c527e5a57feddb53a690b`. Укажите путь к подготовленному дереву EDK II через `EDK2_DIR` и установленный префикс компилятора через `GCC_AARCH64_PREFIX` (`aarch64-elf-` на проверенном Mac).
 
 Для встроенного загрузчика подготовьте sparse-образ GPT из своих файлов Windows ARM64. Передайте собственный BCD третьим аргументом `mkwinbootfat.py`, если образ должен указывать на конкретную установленную Windows.
 
@@ -37,3 +37,7 @@ python3 Tools/mkbootimg.py \
 В локальном `out/` сохранены собранный BOOT и подписанные пакеты UFS, Touch, Wi-Fi, Mali, Buttons и Battery. Этот каталог, входные образы Windows и ключи подписи исключены из Git. Пакеты используют тестовую подпись. USB использует драйвер из Windows.
 
 Исходная база импорта — UEFI-8895, коммит `805009c` и актуальные рабочие изменения на момент переноса. Лицензии компонентов сохранены рядом с их исходниками.
+
+## Готовый BOOT и публикация
+
+Локальный образ лежит в `out/win11-features/boot-win11.img`. В этой сборке UEFI содержит `WinBootGpt.sparse` со встроенным EFI-разделом. В нём есть файлы Microsoft, включая `EFI/BOOT/BOOTAA64.EFI` и `bootres.dll`. Публикация такого BOOT требует подтверждённых прав на эти файлы. Для публичного репозитория используйте исходники и сборку со своим носителем Windows. Отдельный образ без компонентов Microsoft нужно собрать и проверить на устройстве перед выпуском. [Условия лицензии Windows 11 OEM](https://www.microsoft.com/content/dam/microsoft/usetm/documents/windows/11/oem-%28pre-installed%29/UseTerms_OEM_Windows_11_English.pdf)

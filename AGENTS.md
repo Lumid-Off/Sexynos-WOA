@@ -1,5 +1,7 @@
 # Sexynos-WOA installation agent
 
+**English** · [Русский](AGENTS.ru.md)
+
 Use this runbook when the user asks you to install or update Sexynos-WOA on their Galaxy S8. For a docs review or repository inspection, stay on the host.
 
 ## Sources of truth
@@ -8,7 +10,7 @@ Use this runbook when the user asks you to install or update Sexynos-WOA on thei
 - [Build guide](Docs/BUILD.md) and [driver versions](driver_status.md)
 - The live device's GPT, resolved by-name paths, firmware hashes and Windows logs
 
-Target **`dreamlte`, Exynos 8895**. The tested OS is **Windows 11 Pro ARM64 22H2, 22621.1265**. The reference ARM64 loader pair is **22621.1**. Keep loaders matched and retain the build-specific counter workaround. See the guide for the distinct 22621.1265 winload bring-up run.
+Target **`dreamlte`, Exynos 8895**. The tested OS is **Windows 11 Pro ARM64 22H2, 22621.1265**. The archived ESP, staged patched winload and embedded fallback report different EFI file versions. Read the [version breakdown](Docs/INSTALL.md) and verify the exact ARM64 files and counter workaround before rebooting.
 
 ## Run the installation
 

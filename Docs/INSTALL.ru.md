@@ -4,7 +4,7 @@
 
 Нужен разблокированный **Galaxy S8 на Exynos (`dreamlte`)**, рабочий TWRP и ADB, собственный образ Windows 11 Pro **ARM64 22H2 (22621.1265)** и ARM64 WinPE, который загружается на S8 и видит его UFS с подходящим драйвером. Подготовьте [образ BOOT и подписанные пакеты](BUILD.ru.md). В чистом клоне нет установочного образа Windows, готового WinPE и закрытых ключей.
 
-В эталонной конфигурации использовались ARM64 `bootmgfw.efi` и `winload.efi` **22621.1** с включённым обходом счётчика в UEFI. В отдельном прогоне использовался пропатченный `winload.efi` **22621.1265**. Оставьте ОС и ядро на **22621.1265** и берите согласованный комплект загрузчиков из своего образа. Другие версии Windows не проверены по этому гайду.
+В архиве расширенного ESP находится ARM64 `bootmgfw.efi` **10.0.22621.5337**. У подготовленного пропатченного `winload.efi` PE-ресурс версии показывает **10.0.22621.1194**. Встроенный в UEFI резервный `BOOTAA64.EFI` имеет версию **10.0.22621.1**. Это версии файлов из эталонных артефактов. Версия установленной ОС — **22621.1265**. Обход таймера зависит от конкретного бинарника загрузчика. Другие сборки ОС и сочетания загрузчиков не проверены.
 
 ## 1. Recovery и разметка
 
@@ -48,7 +48,7 @@ bcdedit /store S:\EFI\Microsoft\Boot\BCD /enum all
 bcdedit /store S:\EFI\Microsoft\Boot\BCD /set {default} testsigning on
 ```
 
-Запись Windows в BCD должна указывать на WIN телефона и ARM64-загрузчик. BCDBoot берёт файлы из развёрнутой ОС. Если версии отличаются, подготовьте согласованный эталонный комплект из своего образа и проверьте фактические `bootmgfw.efi`, `winload.efi` и резервный `EFI\BOOT\BOOTAA64.EFI`, если он задействован. [BCDBoot](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcdboot-command-line-options-techref-di?view=windows-11) · [Тестовая подпись](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/the-testsigning-boot-configuration-option)
+Запись Windows в BCD должна указывать на WIN телефона и ARM64-загрузчик. BCDBoot берёт файлы из развёрнутой ОС. Если версии отличаются, до прошивки проверьте совместимость ваших загрузчиков с обходом таймера. Имя файла и PE-версия сами по себе совместимость не подтверждают. Эталонный пропатченный файл является локальной зависимостью, в чистом клоне его нет. Проверьте фактические `bootmgfw.efi`, `winload.efi` и резервный `EFI\BOOT\BOOTAA64.EFI`, если он задействован. [BCDBoot](https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/bcdboot-command-line-options-techref-di?view=windows-11) · [Тестовая подпись](https://learn.microsoft.com/en-us/windows-hardware/drivers/install/the-testsigning-boot-configuration-option)
 
 Завершите обслуживание и вернитесь в TWRP. Проверьте Android-заголовок и дерево устройства, путь к BOOT по имени и SHA-256 подготовленного образа после передачи. В TWRP выберите **Install Image → Boot** и запишите Android boot image с Sexynos-WOA только в BOOT. Считайте из раздела ровно размер образа и сравните SHA-256. Запустите телефон обычным способом и выберите Windows.
 

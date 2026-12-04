@@ -4,7 +4,7 @@
 
 ## UEFI
 
-Use EDK II, AArch64 GCC, ACPICA (`iasl`) and Python 3. The reference EDK II checkout is `b03a21a63e3bd001f52c527e5a57feddb53a690b`. Set `EDK2_DIR` to the prepared checkout and `GCC_AARCH64_PREFIX` to the installed cross-compiler prefix (`aarch64-elf-` on the reference Mac). Run from the repository root.
+Use EDK II, AArch64 GCC, ACPICA (`iasl`), Python 3 and mtools. The reference EDK II checkout is `b03a21a63e3bd001f52c527e5a57feddb53a690b`. Set `EDK2_DIR` to the prepared checkout and `GCC_AARCH64_PREFIX` to the installed cross-compiler prefix (`aarch64-elf-` on the reference Mac). Run from the repository root.
 
 Create the embedded boot-media input from your own Windows ARM64 files. You can pass a BCD file as the optional third argument to `mkwinbootfat.py`. The embedded image and the phone's ESP are separate. See [installation](INSTALL.md) for the on-device BCD.
 
@@ -30,3 +30,7 @@ The scripts in `Tools/build_*_driver.py` expect the Windows SDK/WDK 10.0.26100.0
 - Mali requires the four matched Panfrost UMD DLLs. Pass their directory as `--umd-dir` or stage them in the output package. Install this driver after disabling transparency.
 
 The prepared desktop checkout may already have signed packages and a BOOT image under `out/`. A clean clone requires you to build or supply them. See [driver versions](../driver_status.md).
+
+## Prebuilt BOOT and public releases
+
+The local image is at `out/win11-features/boot-win11.img`. This build embeds `WinBootGpt.sparse`, whose EFI partition contains Microsoft files including `EFI/BOOT/BOOTAA64.EFI` and `bootres.dll`. A public release of this BOOT requires confirmed redistribution rights for those files. The public source can be built locally using your own Windows media. A Microsoft-free UEFI image needs a separate build and on-device validation before release. [Windows 11 OEM license terms](https://www.microsoft.com/content/dam/microsoft/usetm/documents/windows/11/oem-%28pre-installed%29/UseTerms_OEM_Windows_11_English.pdf)

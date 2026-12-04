@@ -17,7 +17,7 @@ Windows 11 ARM64 on the Samsung Galaxy S8 (Exynos 8895, `dreamlte`).
 | Device | Exynos Galaxy S8 (`dreamlte`). Project records cover SM-G950F and SM-G950N. |
 | Windows | Windows 11 **Pro ARM64 22H2**, OS build **22621.1265** |
 | Firmware | Samsung S-Boot → Sexynos-WOA EDK II UEFI in `BOOT` |
-| Windows boot chain | ARM64 `bootmgfw.efi` on the ESP → `winload.efi` → Windows on UFS. The reference loader pair is **22621.1**. The counter workaround is build-specific. |
+| Windows boot chain | ARM64 `bootmgfw.efi` on the ESP → `winload.efi` → Windows on UFS. The archived expanded ESP has `bootmgfw.efi` **22621.5337**. The staged, patched `winload.efi` reports **22621.1194** in its PE version resource. The embedded fallback `BOOTAA64.EFI` is **22621.1**. |
 | Recovery | TWRP in `RECOVERY`, accessible from the boot menu |
 
 ## Hardware status
@@ -37,3 +37,5 @@ Windows 11 ARM64 on the Samsung Galaxy S8 (Exynos 8895, `dreamlte`).
 **Turn off blur before testing Mali.** Open **Settings → Accessibility → Visual effects → Transparency effects** and set it to **Off**. This avoids a known trigger for GPU crashes. BSODs can still occur. [Microsoft settings reference](https://support.microsoft.com/en-us/accessibility/windows/magnifier/appendix-d-set-up-your-device-for-screen-comfort)
 
 The source tree excludes Windows media and signing keys. See [driver versions](driver_status.md) and the [installation guide](Docs/INSTALL.md) for required inputs and checks.
+
+[USB Host](Docs/Usb.md) · [Framebuffer](Docs/Framebuffer.md)
